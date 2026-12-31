@@ -214,7 +214,7 @@ jobs:
       - name: 安装依赖
         run: |
           sudo apt update -y
-          sudo apt install -y --no-install-recommends wget git e2fsprogs util-linux qemu-user-static debootstrap zstd
+          sudo apt install -y --no-install-recommends wget git e2fsprogs util-linux qemu-user debootstrap zstd
 
       # ============ 调试阶段注释cache，节约存储 ============
       # - name: RootFS 缓存
@@ -231,7 +231,7 @@ jobs:
       - name: 构建 postmarketOS rootfs (pmbootstrap)
         if: ${{ inputs.ROOTFS_TYPE == 'postmarketOS' }}
         run: |
-          sudo apt install -y --no-install-recommends qemu-user-static binfmt-support python3-pip
+          sudo apt install -y --no-install-recommends qemu-user binfmt-support python3-pip
           git clone --depth=1 https://gitlab.postmarketos.org/postmarketOS/pmbootstrap.git
           pip3 install --break-system-packages ./pmbootstrap
           PMOS_UI="${{ inputs.PMOS_UI }}"
