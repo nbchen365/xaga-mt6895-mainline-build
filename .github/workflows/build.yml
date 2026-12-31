@@ -235,7 +235,13 @@ jobs:
           git clone --depth=1 https://gitlab.postmarketos.org/postmarketOS/pmbootstrap.git
           pip3 install --break-system-packages ./pmbootstrap
           PMOS_UI="${{ inputs.PMOS_UI }}"
-          printf '\ngeneric\ngeneric-aarch64\nmainline\n%s\nedge\n\n\n\n\n\n\n\n\n\n' "${PMOS_UI}" | pmbootstrap init
+          cat > ~/.config/pmbootstrap_v3.cfg <<EOF
+          [pmbootstrap]
+          device = generic-aarch64
+          kernel = mainline
+          ui = ${PMOS_UI}
+          EOF
+          { printf 'edge\n'; yes ''; } | pmbootstrap init
           pmbootstrap install --no-kernel --filesystem ext4
           PMOS_IMG=$(ls -t ~/.local/var/pmbootstrap/chroot_native/home/pmos/rootfs/generic-aarch64*.img 2>/dev/null | head -1)
           if [ -z "$PMOS_IMG" ]; then echo "错误: 未找到pmOS镜像"; exit 1; fi
