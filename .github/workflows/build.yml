@@ -242,7 +242,8 @@ jobs:
           ui = ${PMOS_UI}
           EOF
           { printf 'edge\n'; yes ''; } | pmbootstrap init
-          pmbootstrap install --no-kernel --filesystem ext4
+          pmbootstrap config kernel none
+          pmbootstrap install --filesystem ext4
           PMOS_IMG=$(ls -t ~/.local/var/pmbootstrap/chroot_native/home/pmos/rootfs/*.img 2>/dev/null | head -1)
           if [ -z "$PMOS_IMG" ]; then echo "错误: 未找到pmOS镜像"; exit 1; fi
           sudo losetup -P -f "$PMOS_IMG"
